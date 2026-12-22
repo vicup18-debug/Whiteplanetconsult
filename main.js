@@ -46,7 +46,7 @@ const guides = {
  study:{label:'Study abroad',title:'Your study abroad starter checklist',service:'Study abroad & admissions',intro:'Before your consultation, take a few moments to think about your goals and current circumstances.',items:['Your highest qualification, subject and academic results.','The degree level or programme you are interested in.','Preferred countries and possible study timelines.','Your estimated tuition and living-cost budget.','Whether you may need language tests, scholarships or other preparation.'],closing:'Institution and visa requirements vary. We can help you identify the relevant requirements during your consultation.'},
  travel:{label:'Visitor visas',title:'Getting ready for a visitor visa enquiry',service:'Visitor visas & tourism',intro:'A clear travel plan makes it easier to discuss the support you may need.',items:['Your intended destination and reason for visiting.','Approximate travel dates and length of stay.','Your proposed accommodation and travel itinerary.','How the trip will be funded.','Previous travel or visa application history to discuss with your adviser.'],closing:'We will discuss the relevant application steps and requested documentation with you.'},
  summer:{label:'Summer schools',title:'Choosing an international summer programme',service:'International summer schools',intro:'A summer programme can be a great way to experience academic learning, culture and personal development.',items:['Your interests and preferred subject or activities.','The participant’s age range and educational level.','Preferred destination and time of year.','Programme duration, accommodation and cost.','Entry requirements and application deadlines.'],closing:'Our team can help you explore suitable options and the next steps.'},
- privacy:{label:'Privacy',title:'Your information',intro:'The enquiry form uses FormSubmit, an external email delivery service, to route your information to White Planet Consult.',items:['Your name, email address, optional phone number, service, destination, preferred date and message are shared with the delivery provider and White Planet Consult when you submit.','FormSubmit states that it retains form submissions for 30 days; its own privacy terms apply. See formsubmit.co.','White Planet Consult uses your enquiry details to respond and discuss the services you have requested. The chat is an automated, browser-local guide and does not send messages unless you choose to transfer your summary into an enquiry and submit it.','For questions about your personal information, contact whiteplanetconsultltd@gmail.com.'],closing:'A preferred consultation date is a request, not a confirmed appointment.'}
+ privacy:{label:'Privacy',title:'Your information',intro:'The enquiry form uses Cloudflare, which also hosts this website, to email your information to White Planet Consult.',items:['Your name, email address, optional phone number, service, destination, preferred date and message are passed through Cloudflare to White Planet Consult’s email inbox when you submit.','This website does not keep its own copy of your enquiry. Cloudflare’s and our email provider’s own privacy terms apply.','White Planet Consult uses your enquiry details to respond and discuss the services you have requested. The chat is an automated, browser-local guide and does not send messages unless you choose to transfer your summary into an enquiry and submit it.','For questions about your personal information, contact whiteplanetconsultltd@gmail.com.'],closing:'A preferred consultation date is a request, not a confirmed appointment.'}
 };
 const guideDialog=$('#guide-dialog');
 document.querySelectorAll('[data-guide]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -69,23 +69,17 @@ $('#guide-enquiry').addEventListener('click',()=>{
 document.querySelectorAll('dialog .close').forEach(btn=>btn.addEventListener('click',()=>btn.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
 
-// Native HTTPS form submission avoids AJAX/CORS/preflight failures.
-// FormSubmit handles the confirmation and spam verification on its own page.
-// Do not report success or discard the form before the provider confirms it.
-const formStatus=$('#form-status');
-form.addEventListener('submit',()=>{
-  const data=Object.fromEntries(new FormData(form).entries());
-  const subject='New White Planet Consult enquiry — '+data.service;
-  form.elements.namedItem('_subject').value=subject;
+// The site's own /api/enquiry address (worker/index.js) emails the enquiry.
+// Only report success, or clear the form, once it confirms the email was sent.
+const formStatus=$('#form-status'), submitButton=$('#submit-enquiry');
+function showStatus(kind,...lines){
   formStatus.hidden=false;
-  formStatus.className='form-status pending';
-  formStatus.replaceChildren();
-  const message=document.createElement('p');
-  message.textContent='Complete the submission on the FormSubmit page that opens in a new tab. Keep this page open until you see the confirmation.';
-  formStatus.append(message);
-  const help=document.createElement('p');
-  help.textContent='If the confirmation page is unavailable, your details are still here. You can contact our team directly:';
-  formStatus.append(help);
+  formStatus.className='form-status '+kind;
+  formStatus.replaceChildren(...lines.map(line=>{
+    const p=document.createElement('p');p.textContent=line;return p;
+  }));
+}
+function offerDirectContact(data){
   const email=document.createElement('a');
   const body=[
     'Hello White Planet Consult,',
@@ -101,7 +95,7 @@ form.addEventListener('submit',()=>{
     '',
     'My plans: '+(data.message||'Not specified')
   ].join('\n');
-  email.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  email.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('New White Planet Consult enquiry: '+data.service)+'&body='+encodeURIComponent(body);
   email.textContent='Open email with my enquiry';email.className='inline-link';
   formStatus.append(email);
   if(WHATSAPP_NUMBER){
@@ -110,6 +104,29 @@ form.addEventListener('submit',()=>{
     wa.target='_blank';wa.rel='noopener noreferrer';
     wa.textContent='Chat on WhatsApp';wa.className='inline-link';
     formStatus.append(document.createTextNode(' · '),wa);
+  }
+}
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(submitButton.disabled)return;
+  const formData=new FormData(form), data=Object.fromEntries(formData.entries());
+  submitButton.disabled=true;
+  showStatus('pending','Sending your enquiry…');
+  let problem='';
+  try{
+    const response=await fetch(form.action,{method:'POST',body:formData,headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
+    const result=await response.json();
+    if(!result.ok)problem=result.error||'Your enquiry could not be sent just now.';
+  }catch{
+    problem='We could not confirm that your enquiry was sent.';
+  }
+  submitButton.disabled=false;
+  if(problem){
+    showStatus('error',problem,'Your details are still here. You can try again or contact our team directly:');
+    offerDirectContact(data);
+  }else{
+    form.reset();
+    showStatus('success','Thank you. Your enquiry has been sent and our team will be in touch.');
   }
 });
 form.addEventListener('input',()=>{formStatus.hidden=true;});
