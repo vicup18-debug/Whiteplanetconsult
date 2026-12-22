@@ -100,7 +100,7 @@
   ];
 
   function create(options={}) {
-    const contact = {email: options.email || 'whiteplanetconsult@gmail.com', phone: options.phone || '+234 910 075 3065'};
+    const contact = {email: options.email || 'whiteplanetconsultltd@gmail.com', phone: options.phone || '+234 910 075 3065'};
     let state;
     function resetState(){state={service:'',country:'',level:'',purpose:'',course:'',timeline:'',stage:'start'};}
     function result(message,replies=handoffChoices,action=''){return {message,replies:[...new Set(replies)],action};}
