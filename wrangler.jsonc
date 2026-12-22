@@ -12,7 +12,7 @@
   // The binding can only ever send to this one inbox. The address must also be
   // verified in Cloudflare: Email Service > Email Routing > Destination Addresses.
   "send_email": [
-    { "name": "ENQUIRY_EMAIL", "destination_address": "whiteplanetconsultltd@gmail.com" }
+    { "name": "ENQUIRY_EMAIL" }
   ],
   // At most 5 enquiries a minute from one visitor.
   "ratelimits": [
