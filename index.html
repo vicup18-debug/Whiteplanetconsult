@@ -3,126 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="White Planet Consult helps you explore international education, travel and global opportunities. Start your global journey with personalised guidance.">
-<meta name="theme-color" content="#0e213e">
 <title>White Planet Consult | Your Global Pathway</title>
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" href="assets/icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<!-- Preview for shared links. The image address must be a full web address: change it if the site goes live anywhere other than whiteplanetconsult.org. -->
+<meta name="description" content="Personalised guidance for study abroad, visitor visas and international summer schools, from White Planet Consult in Abuja, Nigeria.">
+<link rel="canonical" href="https://whiteplanetconsult.org/">
+<meta property="og:url" content="https://whiteplanetconsult.org/">
+<meta name="theme-color" content="#0e213e">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="White Planet Consult">
 <meta property="og:title" content="White Planet Consult | Your Global Pathway">
-<meta property="og:description" content="Personalised guidance for study abroad, visitor visas and international summer schools.">
+<meta property="og:description" content="Personalised guidance for study abroad, visitor visas and international summer schools, from White Planet Consult in Abuja, Nigeria.">
 <meta property="og:image" content="https://whiteplanetconsult.org/assets/share-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="White Planet Consult. Your dreams. Your destination. Your global future.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
-<script src="lady-white-guide.js" defer></script>
-<script src="main.js" defer></script>
+<script>
+// The site used to be one page. Send old links such as /#contact to the new pages.
+(function(){
+  var moved={about:'/about',services:'/services',destinations:'/destinations',testimonials:'/testimonials',resources:'/resources',contact:'/contact',enquiry:'/contact#enquiry'};
+  var key=location.hash.slice(1);
+  if(Object.prototype.hasOwnProperty.call(moved,key))location.replace(moved[key]);
+})();
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "White Planet Consult",
+ "url": "https://whiteplanetconsult.org/",
+ "logo": "https://whiteplanetconsult.org/assets/icon-192.png",
+ "image": "https://whiteplanetconsult.org/assets/share-preview.jpg",
+ "description": "International education and travel consultancy based in Abuja, Nigeria.",
+ "email": "whiteplanetconsultltd@gmail.com",
+ "telephone": "+2349100753065",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Abuja",
+  "addressCountry": "NG"
+ },
+ "sameAs": [
+  "https://www.instagram.com/whiteplanetconsult",
+  "https://www.facebook.com/share/1971nX6xWk/",
+  "https://www.tiktok.com/@whiteplanetconsult"
+ ]
+}
+</script>
+<link rel="stylesheet" href="/styles.css">
+<script src="/lady-white-guide.js" defer></script>
+<script src="/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
   <div class="wrap nav-wrap">
-    <a class="brand" href="#home" aria-label="White Planet Consult home">
-      <span class="logo"><img src="assets/logo.webp" width="640" height="427" alt="White Planet Consult"></span>
+    <a class="brand" href="/" aria-label="White Planet Consult home">
+      <span class="logo"><img src="/assets/logo.webp" width="640" height="427" alt="White Planet Consult"></span>
       <span class="tagline">YOUR GLOBAL PATHWAY</span>
     </a>
     <button aria-expanded="false" aria-controls="nav" class="menu" type="button"><span></span><span></span><span></span><span class="sr">Open menu</span></button>
     <nav id="nav" aria-label="Main navigation">
-      <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#destinations">Destinations</a><a href="#testimonials" data-testimonials hidden>Testimonials</a><a href="#resources">Resources</a><a href="#contact">Contact</a>
+      <a href="/" class="active" aria-current="page">Home</a>
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/destinations">Destinations</a>
+      <a href="/testimonials" data-testimonials hidden>Testimonials</a>
+      <a href="/resources">Resources</a>
+      <a href="/contact">Contact</a>
     </nav>
-    <a class="button small primary nav-cta" href="#enquiry">Book a consultation</a>
+    <a class="button small primary nav-cta" href="/contact#enquiry">Book a consultation</a>
   </div>
 </header>
 <main id="main">
-<section class="hero" id="home">
+<section class="hero">
  <div class="wrap hero-grid">
   <div class="hero-copy">
     <p class="eyebrow"><span class="line"></span> YOUR GLOBAL PATHWAY</p>
     <h1>Your dreams.<br>Your destination.<br><em>Your global future.</em></h1>
     <p class="hero-desc">Explore new possibilities with White Planet Consult. From international education to travel and cultural experiences, we help you plan your next step with confidence.</p>
-    <div class="actions"><a href="#enquiry" class="button primary">Start your journey</a><a href="#services" class="button secondary">Explore our services</a></div>
+    <div class="actions"><a href="/contact#enquiry" class="button primary">Start your journey</a><a href="/services" class="button secondary">Explore our services</a></div>
     <div class="mini-trust"><span><i></i> Personalised guidance</span><span><i></i> Practical support</span><span><i></i> Global opportunities</span></div>
   </div>
   <div class="hero-visual">
-    <div class="hero-photo"><img src="assets/lady-white-960.webp" srcset="assets/lady-white-640.webp 640w, assets/lady-white-960.webp 960w, assets/lady-white-1254.webp 1254w" sizes="(max-width:680px) 135vw, (max-width:1100px) 80vw, 760px" width="1254" height="1254" fetchpriority="high" alt="Lady White, our AI brand guide, in a White Planet Consult branded office illustration"></div>
+    <div class="hero-photo"><img src="/assets/lady-white-960.webp" srcset="/assets/lady-white-640.webp 640w, /assets/lady-white-960.webp 960w, /assets/lady-white-1254.webp 1254w" sizes="(max-width:680px) 135vw, (max-width:1100px) 80vw, 760px" width="1254" height="1254" fetchpriority="high" alt="Lady White, our AI brand guide, in a White Planet Consult branded office illustration"></div>
     <button class="photo-caption chat-open" type="button" aria-controls="lady-chat" aria-expanded="false"><div class="caption-mark">WP</div><div><strong>Chat with Lady White</strong><span>Your virtual study &amp; travel guide</span></div><span class="chat-caption-icon" aria-hidden="true">···</span></button>
     <div class="photo-accent" aria-hidden="true"></div>
   </div>
  </div>
 </section>
-<div class="dest-bar"><div class="wrap bar-inner"><span class="bar-label">Explore opportunities in</span><a href="#destinations" data-destination="United Kingdom"><span><img class="country-flag" src="assets/flags/gb.png" width="126" height="94" alt=""></span> United Kingdom</a><a href="#destinations" data-destination="Canada"><span><img class="country-flag" src="assets/flags/ca.png" width="126" height="94" alt=""></span> Canada</a><a href="#destinations" data-destination="United States"><span><img class="country-flag" src="assets/flags/us.png" width="126" height="94" alt=""></span> United States</a><a href="#destinations" data-destination="Europe"><span><img class="country-flag" src="assets/flags/eu.png" width="126" height="94" alt=""></span> Europe</a></div></div>
-
-<section class="section services" id="services">
+<div class="dest-bar"><div class="wrap bar-inner"><span class="bar-label">Explore opportunities in</span><a href="/destinations#united-kingdom"><span><img class="country-flag" src="/assets/flags/gb.png" width="126" height="94" alt=""></span> United Kingdom</a><a href="/destinations#canada"><span><img class="country-flag" src="/assets/flags/ca.png" width="126" height="94" alt=""></span> Canada</a><a href="/destinations#united-states"><span><img class="country-flag" src="/assets/flags/us.png" width="126" height="94" alt=""></span> United States</a><a href="/destinations#europe"><span><img class="country-flag" src="/assets/flags/eu.png" width="126" height="94" alt=""></span> Europe</a></div></div>
+<section class="section">
  <div class="wrap">
-   <div class="section-heading split"><div><p class="eyebrow"><span class="line"></span> WHAT WE DO</p><h2>One partner.<br>Many possibilities.</h2></div><p>Whatever your international goals, start with a conversation. We’ll help you identify the right options and understand the steps ahead.</p></div>
-   <div class="services-grid">
-     <article class="service feature"><div class="icon-box" aria-hidden="true">🎓</div><h3>Study Abroad &amp; Admissions</h3><p>Find a course and institution that fit your academic background, goals and budget.</p><ul><li>University and programme selection</li><li>Application and scholarship guidance</li><li>Student visa and pre-departure support</li></ul><button class="text-button" data-service="Study abroad & admissions">Enquire about studying abroad <span>+</span></button></article>
-     <article class="service feature"><div class="icon-box" aria-hidden="true">✈</div><h3>Visitor Visas &amp; Tourism</h3><p>Prepare for your next holiday, family visit, business trip or international experience.</p><ul><li>Visitor visa application guidance</li><li>Travel planning</li><li>Flight and accommodation assistance</li></ul><button class="text-button" data-service="Visitor visas & tourism">Plan your trip <span>+</span></button></article>
-     <article class="service feature"><div class="icon-box" aria-hidden="true">🌐</div><h3>International Summer Schools</h3><p>Discover learning and cultural experiences outside the traditional classroom.</p><ul><li>Academic and enrichment programmes</li><li>Educational camps and cultural exchange</li><li>Programme application support</li></ul><button class="text-button" data-service="International summer schools">Explore programmes <span>+</span></button></article>
+  <div class="section-heading split"><div><p class="eyebrow"><span class="line"></span> WHAT WE DO</p><h2>One partner.<br>Many possibilities.</h2></div><p>Whatever your international goals, start with a conversation. We’ll help you identify the right options and understand the steps ahead.</p></div>
+  <div class="services-grid">
+     <article class="service feature"><div class="icon-box" aria-hidden="true">🎓</div><h3>Study Abroad &amp; Admissions</h3><p>Find a course and institution that fit your academic background, goals and budget.</p><a class="text-button" href="/services#study-abroad">See study abroad support <span aria-hidden="true">→</span></a></article>
+     <article class="service feature"><div class="icon-box" aria-hidden="true">✈</div><h3>Visitor Visas &amp; Tourism</h3><p>Prepare for your next holiday, family visit, business trip or international experience.</p><a class="text-button" href="/services#visitor-visas">See visitor visa support <span aria-hidden="true">→</span></a></article>
+     <article class="service feature"><div class="icon-box" aria-hidden="true">🌐</div><h3>International Summer Schools</h3><p>Discover learning and cultural experiences outside the traditional classroom.</p><a class="text-button" href="/services#summer-schools">See summer school support <span aria-hidden="true">→</span></a></article>
    </div>
  </div>
 </section>
 
-<section class="section destinations" id="destinations">
- <div class="wrap">
-  <div class="section-heading split"><div><p class="eyebrow"><span class="line"></span> GO FURTHER</p><h2>Where will your<br>journey take you?</h2></div><p>Explore some of our key study and travel destinations. Your choice depends on your goals, qualifications, costs and eligibility.</p></div>
-  <div class="destination-grid">
-   <article class="destination"><div class="destination-photo london" role="img" aria-label="Illustration of Big Ben and Westminster"></div><div class="destination-body"><span class="flag"><img class="country-flag" src="assets/flags/gb.png" width="126" height="94" alt=""></span><h3>United Kingdom</h3><p>Explore undergraduate and postgraduate study, as well as visits and tourism.</p><button class="text-button" data-country="United Kingdom">Explore UK options <span>+</span></button></div></article>
-   <article class="destination"><div class="destination-photo toronto" role="img" aria-label="Illustration of Toronto skyline"></div><div class="destination-body"><span class="flag"><img class="country-flag" src="assets/flags/ca.png" width="126" height="94" alt=""></span><h3>Canada</h3><p>Discover academic programmes and opportunities to experience Canada's diverse cities.</p><button class="text-button" data-country="Canada">Explore Canada options <span>+</span></button></div></article>
-   <article class="destination"><div class="destination-photo usa" role="img" aria-label="Photograph of the Statue of Liberty and Manhattan skyline in New York"></div><div class="destination-body"><span class="flag"><img class="country-flag" src="assets/flags/us.png" width="126" height="94" alt=""></span><h3>United States</h3><p>Find institutions and programmes aligned with your interests, or plan a visit.</p><button class="text-button" data-country="United States">Explore USA options <span>+</span></button></div></article>
-   <article class="destination"><div class="destination-photo paris" role="img" aria-label="Illustration of the Eiffel Tower"></div><div class="destination-body"><span class="flag"><img class="country-flag" src="assets/flags/eu.png" width="126" height="94" alt=""></span><h3>Europe</h3><p>Consider study opportunities, cultural experiences and travel across Europe.</p><button class="text-button" data-country="Europe (undecided)">Explore Europe options <span>+</span></button></div></article>
-  </div>
-  <div class="destination-extras">
-   <div class="extra-destinations">
-    <h3>More destinations</h3>
-    <div class="extra-grid">
-     <button class="extra-country" type="button" data-country="Australia"><span class="extra-flag"><img class="country-flag" src="assets/flags/au.png" width="126" height="94" alt=""></span><span><strong>Australia</strong><small>Explore universities and learning opportunities</small></span></button>
-     <button class="extra-country" type="button" data-country="Dubai (UAE)"><span class="extra-flag"><img class="country-flag" src="assets/flags/ae.png" width="126" height="94" alt=""></span><span><strong>Dubai (UAE)</strong><small>Discover international education and travel</small></span></button>
-     <button class="extra-country" type="button" data-country="Malaysia"><span class="extra-flag"><img class="country-flag" src="assets/flags/my.png" width="126" height="95" alt=""></span><span><strong>Malaysia</strong><small>Explore study and cultural experiences</small></span></button>
-    </div>
-   </div>
-   <div class="europe-card">
-     <div><p class="eyebrow">STUDY &amp; TRAVEL IN EUROPE</p><h3>Explore European countries</h3><p>Choose a destination to start your enquiry, or let us help you decide.</p></div>
-     <div class="country-chips">
-      <button type="button" data-country="Italy"><img class="country-flag" src="assets/flags/it.png" width="126" height="94" alt=""> Italy</button>
-      <button type="button" data-country="Netherlands"><img class="country-flag" src="assets/flags/nl.png" width="126" height="94" alt=""> Netherlands</button>
-      <button type="button" data-country="Ireland"><img class="country-flag" src="assets/flags/ie.png" width="126" height="94" alt=""> Ireland</button>
-      <button type="button" data-country="Austria"><img class="country-flag" src="assets/flags/at.png" width="126" height="94" alt=""> Austria</button>
-      <button type="button" data-country="Spain"><img class="country-flag" src="assets/flags/es.png" width="126" height="94" alt=""> Spain</button>
-      <button type="button" data-country="Hungary"><img class="country-flag" src="assets/flags/hu.png" width="126" height="94" alt=""> Hungary</button>
-      <button type="button" data-country="France"><img class="country-flag" src="assets/flags/fr.png" width="126" height="94" alt=""> France</button>
-      <button type="button" data-country="Germany"><img class="country-flag" src="assets/flags/de.png" width="126" height="94" alt=""> Germany</button>
-     </div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="section about" id="about">
+<section class="section about">
  <div class="wrap about-grid">
  <div class="about-panel">
     <span class="about-mark" aria-hidden="true">WP</span>
     <div class="about-panel-content"><p class="eyebrow"><span class="line"></span> EXPERIENCE THAT MATTERS</p><div class="experience-stat">7<span>+</span></div><h2>Years of industry<br><em>experience.</em></h2><p>International education, student recruitment and university partner relations.</p></div>
  </div>
- <div class="about-copy"><p class="eyebrow"><span class="line"></span> ABOUT WHITE PLANET CONSULT</p><h2>Experience you can trust.</h2><p>White Planet Consult is an international education and travel consultancy built on over seven years of professional experience in the international education sector.</p><p>Our expertise spans student recruitment, university admissions, international partner relations, application guidance and education operations. We understand the decisions, challenges and expectations that come with pursuing opportunities abroad.</p><p>We combine practical industry knowledge with a genuinely personalised approach. From your first enquiry to your next step, our commitment is to offer clear guidance, honest communication and support tailored to your goals.</p>
- <div class="values"><div><strong>Our mission</strong><p>To open doors to international education and travel through accessible, ethical and personalised guidance.</p></div><div><strong>Our vision</strong><p>To become a trusted global pathway for individuals and families seeking life-changing opportunities.</p></div></div>
- <a class="button secondary" href="#enquiry">Speak with us</a>
+ <div class="about-copy"><p class="eyebrow"><span class="line"></span> ABOUT WHITE PLANET CONSULT</p><h2>Experience you can trust.</h2><p>White Planet Consult is an international education and travel consultancy built on over seven years of professional experience in the international education sector.</p><p>From your first enquiry to your next step, our commitment is to offer clear guidance, honest communication and support tailored to your goals.</p>
+ <a class="button secondary" href="/about">More about us</a>
  </div>
  </div>
 </section>
 
-<section class="section testimonials" id="testimonials" data-testimonials hidden>
+<section class="section destinations">
  <div class="wrap">
-  <div class="section-heading split">
-   <div><p class="eyebrow"><span class="line"></span> TESTIMONIALS</p><h2>Student stories.</h2></div>
-   <p>We believe every journey has a story. Discover the experiences of students as they pursue their international education goals.</p>
+  <div class="section-heading split"><div><p class="eyebrow"><span class="line"></span> GO FURTHER</p><h2>Where will your<br>journey take you?</h2></div><p>Explore some of our key study and travel destinations. Your choice depends on your goals, qualifications, costs and eligibility.</p></div>
+  <div class="destination-grid">
+   <article class="destination"><div class="destination-photo london" role="img" aria-label="Illustration of Big Ben and Westminster"></div><div class="destination-body"><span class="flag"><img class="country-flag" src="/assets/flags/gb.png" width="126" height="94" alt=""></span><h3>United Kingdom</h3><p>Explore undergraduate and postgraduate study, as well as visits and tourism.</p><a class="text-button" href="/destinations#united-kingdom">View the UK <span aria-hidden="true">→</span></a></div></article>
+   <article class="destination"><div class="destination-photo toronto" role="img" aria-label="Illustration of Toronto skyline"></div><div class="destination-body"><span class="flag"><img class="country-flag" src="/assets/flags/ca.png" width="126" height="94" alt=""></span><h3>Canada</h3><p>Discover academic programmes and opportunities to experience Canada's diverse cities.</p><a class="text-button" href="/destinations#canada">View Canada <span aria-hidden="true">→</span></a></div></article>
+   <article class="destination"><div class="destination-photo usa" role="img" aria-label="Photograph of the Statue of Liberty and Manhattan skyline in New York"></div><div class="destination-body"><span class="flag"><img class="country-flag" src="/assets/flags/us.png" width="126" height="94" alt=""></span><h3>United States</h3><p>Find institutions and programmes aligned with your interests, or plan a visit.</p><a class="text-button" href="/destinations#united-states">View the USA <span aria-hidden="true">→</span></a></div></article>
+   <article class="destination"><div class="destination-photo paris" role="img" aria-label="Illustration of the Eiffel Tower"></div><div class="destination-body"><span class="flag"><img class="country-flag" src="/assets/flags/eu.png" width="126" height="94" alt=""></span><h3>Europe</h3><p>Consider study opportunities, cultural experiences and travel across Europe.</p><a class="text-button" href="/destinations#europe">View Europe <span aria-hidden="true">→</span></a></div></article>
   </div>
-  <div id="testimonial-gallery" class="testimonial-gallery" aria-label="Student testimonial gallery"></div>
+  <p class="section-more"><a class="button secondary" href="/destinations">See all destinations</a></p>
  </div>
 </section>
 
@@ -132,59 +136,18 @@
  </div>
 </section>
 
-<section class="section resources" id="resources">
- <div class="wrap">
- <div class="section-heading split"><div><p class="eyebrow"><span class="line"></span> PLAN WITH CONFIDENCE</p><h2>Helpful resources.</h2></div><p>Start preparing early. These introductory guides will help you gather your thoughts before your first consultation.</p></div>
- <div class="resources-grid">
-  <article class="resource-card"><span class="resource-label">STUDY ABROAD</span><h3>Your study abroad starter checklist</h3><p>Understand what to prepare before shortlisting schools and courses.</p><button class="text-button" data-guide="study">Read the guide <span>+</span></button></article>
-  <article class="resource-card"><span class="resource-label">VISITOR VISAS</span><h3>Getting ready for a visitor visa enquiry</h3><p>Consider your purpose, trip plans and the information to discuss.</p><button class="text-button" data-guide="travel">Read the guide <span>+</span></button></article>
-  <article class="resource-card"><span class="resource-label">SUMMER SCHOOLS</span><h3>Choosing an international summer programme</h3><p>Consider learning goals, eligibility, duration and programme costs.</p><button class="text-button" data-guide="summer">Read the guide <span>+</span></button></article>
- </div>
- <div class="faq"><div><h3>Frequently asked questions</h3><p>Have a different question? <a href="#enquiry">Send us an enquiry.</a></p></div><div>
- <details><summary>Which countries can White Planet Consult assist me with?</summary><p>Our destinations include the United Kingdom, United States, Canada, Australia, Dubai (UAE), Malaysia and Europe, including Italy, the Netherlands, Ireland, Austria, Spain, Hungary, France and Germany. We can help you explore suitable options based on your goals.</p></details>
- <details><summary>Can I apply to study abroad if I have not chosen a university?</summary><p>Absolutely. We can help you explore suitable institutions and courses based on your qualifications, interests, study level and budget.</p></details>
- <details><summary>Do you assist with scholarships and funding opportunities?</summary><p>Yes, we offer guidance on exploring relevant scholarships and funding options. Availability and eligibility depend on the institution and programme.</p></details>
- <details><summary>Can you help with admission and student visa applications?</summary><p>Yes. Our study abroad services include course and institution guidance, application support, student visa preparation and pre-departure guidance. Decisions remain with the relevant institution or authority.</p></details>
- <details><summary>Can I apply for a visitor visa through White Planet Consult?</summary><p>Yes. We offer guidance for tourism, family visits, business travel and conferences, based on your destination and trip purpose.</p></details>
- <details><summary>Do you help with international summer school programmes?</summary><p>Yes. We can help you explore academic, cultural and enrichment programmes, and provide programme application guidance.</p></details>
- <details><summary>How much do your services cost?</summary><p>Fees vary according to the service, destination and level of support required. Request a consultation so we can discuss your plans and explain the applicable fees.</p></details>
- <details><summary>How do I book a consultation?</summary><p>Fill in the enquiry form and select your preferred consultation date, chat with Lady White for a little guidance first, or <a href="https://wa.me/2349100753065?text=Hello%20White%20Planet%20Consult%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a>. Our team will contact you to confirm the next steps.</p></details>
- </div></div>
- </div>
-</section>
-
-<section class="enquiry" id="enquiry">
- <div class="wrap enquiry-grid">
-  <div class="enquiry-intro" id="contact"><p class="eyebrow"><span class="line"></span> LET'S GET STARTED</p><h2>Your next chapter<br>starts here.</h2><p>Tell us a little about yourself and what you're hoping to achieve. Let's explore the next step together.</p><div class="contact-info"><span>Email us</span><a href="mailto:whiteplanetconsultltd@gmail.com">whiteplanetconsultltd@gmail.com</a><span>WhatsApp us</span><a class="contact-whatsapp" href="https://wa.me/2349100753065?text=Hello%20White%20Planet%20Consult%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">+234 910 075 3065</a><span>Based in</span><strong>Abuja, Nigeria</strong></div><div class="social-connect"><h3>Follow us</h3><div class="social-links"><a class="social-link" href="https://www.instagram.com/whiteplanetconsult" target="_blank" rel="noopener noreferrer" aria-label="Follow White Planet Consult on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/share/1971nX6xWk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Follow White Planet Consult on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 22v-9h3l.45-3.5H14V7.25c0-1 .28-1.75 1.75-1.75h1.85V2.35C17.28 2.3 16.18 2 14.8 2 12 2 10 3.7 10 6.85V9.5H7V13h3v9h4z"/></svg><span>Facebook</span></a><a class="social-link" href="https://www.tiktok.com/@whiteplanetconsult" target="_blank" rel="noopener noreferrer" aria-label="Follow White Planet Consult on TikTok (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15 2h3c.3 2.7 1.6 4.6 4 5.1v3.1a9 9 0 0 1-4-1.5v7.1a6.2 6.2 0 1 1-6.2-6.2h.7v3.3a3 3 0 1 0 2.5 3V2z"/></svg><span>TikTok</span></a></div></div><p class="fine-print">White Planet Consult provides information and application support. Admission and visa outcomes depend on the relevant authorities and individual eligibility.</p></div>
-  <form id="enquiry-form" class="enquiry-form" action="/api/enquiry" method="POST">
-    <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <h3>Request a consultation</h3><p>Complete the short form and our team will be in touch.</p>
-    <div class="form-row"><label>Full name (required)<input type="text" name="name" autocomplete="name" required placeholder="Your full name"></label><label>Email address (required)<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label></div>
-    <div class="form-row"><label>Phone / WhatsApp<input type="tel" name="phone" autocomplete="tel" placeholder="+234"></label><label>Service of interest (required)<select name="service" id="service-select" required><option value="">Select a service</option><option>Study abroad &amp; admissions</option><option>Visitor visas &amp; tourism</option><option>International summer schools</option><option>Other / not sure yet</option></select></label></div>
-    <div class="form-row"><label>Preferred destination<select name="destination" id="destination-select"><option>Not decided yet</option><optgroup label="Popular destinations"><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>Dubai (UAE)</option><option>Malaysia</option></optgroup><optgroup label="Europe"><option>Europe (undecided)</option><option>Italy</option><option>Netherlands</option><option>Ireland</option><option>Austria</option><option>Spain</option><option>Hungary</option><option>France</option><option>Germany</option></optgroup><option>Other</option></select></label><label>Preferred consultation date<input type="date" name="date" id="consult-date"></label></div>
-    <label>Tell us about your plans<textarea name="message" rows="4" placeholder="What would you like to achieve?"></textarea></label>
-    <label class="consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree to share these details with White Planet Consult (via its email delivery provider) so the team can respond to my enquiry.</span></label>
-    <button class="button primary full" type="submit" id="submit-enquiry">Submit enquiry</button>
-    <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
-    <small>Your enquiry is emailed to our team, and a confirmation appears here once it is sent. Your preferred consultation date is subject to confirmation. <button type="button" data-guide="privacy" class="inline-link">Privacy information</button></small>
-  </form>
- </div>
+<section class="cta-band">
+ <div class="wrap"><div><h2>Your next chapter starts here.</h2><p>Tell us what you’re hoping to achieve and we’ll explore the next step together.</p></div><div class="actions"><a class="button primary" href="/contact#enquiry">Request a consultation</a><a class="button on-dark" href="https://wa.me/2349100753065?text=Hello%20White%20Planet%20Consult%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div></div>
 </section>
 </main>
-<footer class="footer"><div class="wrap footer-main"><div class="footer-brand"><a href="#home" class="footer-title">White Planet <span>Consult</span></a><p>YOUR GLOBAL PATHWAY</p><p class="footer-muted">International education, travel and global opportunities.</p></div><div><h4>Explore</h4><a href="#services">Our services</a><a href="#destinations">Destinations</a><a href="#about">About us</a><a href="#testimonials" data-testimonials hidden>Student testimonials</a></div><div><h4>Support</h4><a href="#resources">Resources &amp; FAQs</a><a href="#enquiry">Request a consultation</a><a href="mailto:whiteplanetconsultltd@gmail.com">Email us</a><a href="https://wa.me/2349100753065?text=Hello%20White%20Planet%20Consult%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div></div><div class="wrap footer-bottom"><span>© 2026 White Planet Consult. All rights reserved.</span><button type="button" data-guide="privacy" class="footer-link">Privacy information</button></div></footer>
-<dialog id="guide-dialog"><div class="dialog-inner"><button class="close" aria-label="Close guide" type="button">×</button><p class="eyebrow" id="guide-label"></p><h2 id="guide-title"></h2><div id="guide-content"></div><button type="button" class="button primary" id="guide-enquiry">Request guidance</button></div></dialog>
-<dialog id="testimonial-dialog"><div class="dialog-inner"><button class="close" aria-label="Close student story" type="button">×</button><h2 id="testimonial-title">Student story</h2><img id="testimonial-image" class="testimonial-full-image" alt=""><p id="testimonial-context"></p></div></dialog>
-<button type="button" id="chat-launcher" class="chat-launcher chat-open" aria-controls="lady-chat" aria-expanded="false"><span class="chat-avatar"><img src="assets/lady-white-avatar.webp" width="240" height="240" alt=""></span><span><strong>Chat with Lady White</strong><small>How can I help?</small></span></button>
-<section id="lady-chat" class="lady-chat" aria-label="Chat with Lady White" hidden>
- <div class="chat-header">
-  <span class="chat-avatar"><img src="assets/lady-white-avatar.webp" width="240" height="240" alt=""></span>
-  <div><strong>Lady White</strong><small>Virtual education &amp; travel guide</small></div>
-  <button type="button" id="chat-reset" class="chat-control" aria-label="Start a new chat" title="Start a new chat">↻</button>
-  <button type="button" id="chat-close" class="chat-control" aria-label="Close chat">×</button>
- </div>
- <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
- <div class="quick-replies" id="quick-replies"></div>
- <form id="chat-form" class="chat-entry"><label class="sr" for="chat-input">Type your message</label><input id="chat-input" autocomplete="off" placeholder="Ask Lady White a question…" maxlength="300"><button type="submit" aria-label="Send chat message" class="chat-send">Send</button></form>
- <div class="chat-foot"><button type="button" id="chat-appointment" class="inline-link">Request a consultation</button><a id="chat-whatsapp" hidden target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><span>Automated guidance</span></div>
-</section>
-</body></html>
+<footer class="footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand"><a href="/" class="footer-title">White Planet <span>Consult</span></a><p>YOUR GLOBAL PATHWAY</p><p class="footer-muted">International education, travel and global opportunities.</p>
+    <div class="social-links"><a class="social-link" href="https://www.instagram.com/whiteplanetconsult" target="_blank" rel="noopener noreferrer" aria-label="Follow White Planet Consult on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-link" href="https://www.facebook.com/share/1971nX6xWk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Follow White Planet Consult on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 22v-9h3l.45-3.5H14V7.25c0-1 .28-1.75 1.75-1.75h1.85V2.35C17.28 2.3 16.18 2 14.8 2 12 2 10 3.7 10 6.85V9.5H7V13h3v9h4z"/></svg><span>Facebook</span></a><a class="social-link" href="https://www.tiktok.com/@whiteplanetconsult" target="_blank" rel="noopener noreferrer" aria-label="Follow White Planet Consult on TikTok (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15 2h3c.3 2.7 1.6 4.6 4 5.1v3.1a9 9 0 0 1-4-1.5v7.1a6.2 6.2 0 1 1-6.2-6.2h.7v3.3a3 3 0 1 0 2.5 3V2z"/></svg><span>TikTok</span></a></div></div>
+    <div><h2>Explore</h2><a href="/about">About us</a><a href="/services">Our services</a><a href="/destinations">Destinations</a><a href="/testimonials" data-testimonials hidden>Student testimonials</a><a href="/resources">Resources &amp; FAQs</a></div>
+    <div><h2>Support</h2><a href="/contact">Contact us</a><a href="/contact#enquiry">Request a consultation</a><a href="mailto:whiteplanetconsultltd@gmail.com">Email us</a><a href="https://wa.me/2349100753065?text=Hello%20White%20Planet%20Consult%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© 2026 White Planet Consult. All rights reserved.</span><a href="/privacy" class="footer-link">Privacy information</a></div>
+</footer>
+</body>
+</html>

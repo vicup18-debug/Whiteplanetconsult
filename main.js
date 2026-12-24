@@ -10,128 +10,139 @@ menu.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', String(open));
   menu.querySelector('.sr').textContent = open ? 'Close menu' : 'Open menu';
 });
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  nav.classList.remove('open'); menu.setAttribute('aria-expanded','false');
-  menu.querySelector('.sr').textContent='Open menu';
-}));
-if ('IntersectionObserver' in window) {
-  const links = [...nav.querySelectorAll('a')];
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));});
-  },{rootMargin:'-25% 0px -50% 0px'});
-  links.map(a => document.querySelector(a.hash)).filter(Boolean).forEach(s=>observer.observe(s));
+// Escape closes the phone menu and returns focus to its button.
+nav.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { menu.click(); menu.focus(); }
+});
+
+// Kept in this browser tab only. Storage can be switched off, so it must never break a page.
+const tabStore = {
+  get(key) { try { return JSON.parse(sessionStorage.getItem(key)); } catch { return null; } },
+  set(key, value) { try { sessionStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } },
+  remove(key) { try { sessionStorage.removeItem(key); } catch {} }
+};
+
+// The enquiry form is on the contact page only.
+const form = $('[data-enquiry-form]');
+function selectOption(select, value) {
+  if (value && [...select.options].some(option => option.value === value)) select.value = value;
 }
-const form = $('#enquiry-form');
-function goToEnquiry(service, country, context) {
-  if (service) $('#service-select').value=service;
-  if (country) $('#destination-select').value=country;
+function fillEnquiry({service, country, context}) {
+  selectOption($('#service-select'), service);
+  selectOption($('#destination-select'), country);
   if (context) {
     const field=form.querySelector('textarea[name="message"]');
     if (!field.value.trim()) field.value=context;
     else if (!field.value.includes(context)) field.value += '\n\n'+context;
   }
-  $('#enquiry').scrollIntoView({behavior:'smooth'});
-  history.replaceState(null,'','#enquiry');
-  form.querySelector('input[name="name"]').focus({preventScroll:true});
 }
-// Country buttons set only the destination, so visitors choose their own service (or keep one already chosen).
-document.querySelectorAll('[data-service],[data-country]').forEach(btn=>btn.addEventListener('click',()=>{
-  goToEnquiry(btn.dataset.service,btn.dataset.country);
-}));
-const date=new Date();
-const local=new Date(date.getTime()-date.getTimezoneOffset()*60*1000);
-$('#consult-date').min=local.toISOString().slice(0,10);
-
-const guides = {
- study:{label:'Study abroad',title:'Your study abroad starter checklist',service:'Study abroad & admissions',intro:'Before your consultation, take a few moments to think about your goals and current circumstances.',items:['Your highest qualification, subject and academic results.','The degree level or programme you are interested in.','Preferred countries and possible study timelines.','Your estimated tuition and living-cost budget.','Whether you may need language tests, scholarships or other preparation.'],closing:'Institution and visa requirements vary. We can help you identify the relevant requirements during your consultation.'},
- travel:{label:'Visitor visas',title:'Getting ready for a visitor visa enquiry',service:'Visitor visas & tourism',intro:'A clear travel plan makes it easier to discuss the support you may need.',items:['Your intended destination and reason for visiting.','Approximate travel dates and length of stay.','Your proposed accommodation and travel itinerary.','How the trip will be funded.','Previous travel or visa application history to discuss with your adviser.'],closing:'We will discuss the relevant application steps and requested documentation with you.'},
- summer:{label:'Summer schools',title:'Choosing an international summer programme',service:'International summer schools',intro:'A summer programme can be a great way to experience academic learning, culture and personal development.',items:['Your interests and preferred subject or activities.','The participant’s age range and educational level.','Preferred destination and time of year.','Programme duration, accommodation and cost.','Entry requirements and application deadlines.'],closing:'Our team can help you explore suitable options and the next steps.'},
- privacy:{label:'Privacy',title:'Your information',intro:'The enquiry form uses Cloudflare, which also hosts this website, to email your information to White Planet Consult.',items:['Your name, email address, optional phone number, service, destination, preferred date and message are passed through Cloudflare to White Planet Consult’s email inbox when you submit.','This website does not keep its own copy of your enquiry. Cloudflare’s and our email provider’s own privacy terms apply.','White Planet Consult uses your enquiry details to respond and discuss the services you have requested. The chat is an automated, browser-local guide and does not send messages unless you choose to transfer your summary into an enquiry and submit it.','For questions about your personal information, contact whiteplanetconsultltd@gmail.com.'],closing:'A preferred consultation date is a request, not a confirmed appointment.'}
-};
-const guideDialog=$('#guide-dialog');
-document.querySelectorAll('[data-guide]').forEach(btn=>btn.addEventListener('click',()=>{
-  const g=guides[btn.dataset.guide];
-  $('#guide-label').textContent=g.label;
-  $('#guide-title').textContent=g.title;
-  const content=$('#guide-content');content.replaceChildren();
-  const p=document.createElement('p');p.textContent=g.intro;content.append(p);
-  const list=document.createElement('ul');
-  g.items.forEach(item=>{const li=document.createElement('li');li.textContent=item;list.append(li);});
-  content.append(list);
-  const closing=document.createElement('p'); closing.textContent=g.closing; content.append(closing);
-  $('#guide-enquiry').hidden=!g.service;
-  $('#guide-enquiry').dataset.service=g.service||'';
-  guideDialog.showModal();
-}));
-$('#guide-enquiry').addEventListener('click',()=>{
-  const service=$('#guide-enquiry').dataset.service;guideDialog.close();goToEnquiry(service);
-});
+// Opens the form with the visitor's chat answers filled in, from whichever page they are on.
+function goToEnquiry(enquiry) {
+  if (form) {
+    fillEnquiry(enquiry);
+    form.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    form.querySelector('input[name="name"]').focus({preventScroll:true});
+    return;
+  }
+  const params = new URLSearchParams();
+  if (!tabStore.set('wpc-enquiry', enquiry)) {
+    if (enquiry.service) params.set('service', enquiry.service);
+    if (enquiry.country) params.set('destination', enquiry.country);
+  }
+  location.href = '/contact' + (params.size ? '?' + params : '') + '#enquiry';
+}
 document.querySelectorAll('dialog .close').forEach(btn=>btn.addEventListener('click',()=>btn.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
 
-// The site's own /api/enquiry address (worker/index.js) emails the enquiry.
-// Only report success, or clear the form, once it confirms the email was sent.
-const formStatus=$('#form-status'), submitButton=$('#submit-enquiry');
-function showStatus(kind,...lines){
-  formStatus.hidden=false;
-  formStatus.className='form-status '+kind;
-  formStatus.replaceChildren(...lines.map(line=>{
-    const p=document.createElement('p');p.textContent=line;return p;
-  }));
+if (form) {
+  const date=new Date();
+  const local=new Date(date.getTime()-date.getTimezoneOffset()*60*1000);
+  $('#consult-date').min=local.toISOString().slice(0,10);
+
+  // Service and country links carry the visitor's choice, such as /contact?destination=Canada.
+  const params=new URLSearchParams(location.search);
+  fillEnquiry({service:params.get('service'),country:params.get('destination')});
+  const saved=tabStore.get('wpc-enquiry');
+  if(saved){tabStore.remove('wpc-enquiry');fillEnquiry(saved);}
+
+  // The site's own /api/enquiry address (worker/index.js) emails the enquiry.
+  // Only report success, or clear the form, once it confirms the email was sent.
+  const formStatus=$('#form-status'), submitButton=$('#submit-enquiry');
+  function showStatus(kind,...lines){
+    formStatus.hidden=false;
+    formStatus.className='form-status '+kind;
+    formStatus.replaceChildren(...lines.map(line=>{
+      const p=document.createElement('p');p.textContent=line;return p;
+    }));
+  }
+  function offerDirectContact(data){
+    const email=document.createElement('a');
+    const body=[
+      'Hello White Planet Consult,',
+      '',
+      'I would like to request a consultation.',
+      '',
+      'Name: '+(data.name||''),
+      'Email: '+(data.email||''),
+      'Phone / WhatsApp: '+(data.phone||'Not provided'),
+      'Service: '+(data.service||''),
+      'Destination: '+(data.destination||'Not decided'),
+      'Preferred consultation date: '+(data.date||'Not specified'),
+      '',
+      'My plans: '+(data.message||'Not specified')
+    ].join('\n');
+    email.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('New White Planet Consult enquiry: '+data.service)+'&body='+encodeURIComponent(body);
+    email.textContent='Open email with my enquiry';email.className='inline-link';
+    formStatus.append(email);
+    if(WHATSAPP_NUMBER){
+      const wa=document.createElement('a');
+      wa.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hello White Planet Consult, I would like to make an enquiry.');
+      wa.target='_blank';wa.rel='noopener noreferrer';
+      wa.textContent='Chat on WhatsApp';wa.className='inline-link';
+      formStatus.append(document.createTextNode(' · '),wa);
+    }
+  }
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(submitButton.disabled)return;
+    const formData=new FormData(form), data=Object.fromEntries(formData.entries());
+    submitButton.disabled=true;
+    showStatus('pending','Sending your enquiry…');
+    let problem='';
+    try{
+      const response=await fetch(form.action,{method:'POST',body:formData,headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
+      const result=await response.json();
+      if(!result.ok)problem=result.error||'Your enquiry could not be sent just now.';
+    }catch{
+      problem='We could not confirm that your enquiry was sent.';
+    }
+    submitButton.disabled=false;
+    if(problem){
+      showStatus('error',problem,'Your details are still here. You can try again or contact our team directly:');
+      offerDirectContact(data);
+    }else{
+      form.reset();
+      showStatus('success','Thank you. Your enquiry has been sent and our team will be in touch.');
+    }
+  });
+  form.addEventListener('input',()=>{formStatus.hidden=true;});
 }
-function offerDirectContact(data){
-  const email=document.createElement('a');
-  const body=[
-    'Hello White Planet Consult,',
-    '',
-    'I would like to request a consultation.',
-    '',
-    'Name: '+(data.name||''),
-    'Email: '+(data.email||''),
-    'Phone / WhatsApp: '+(data.phone||'Not provided'),
-    'Service: '+(data.service||''),
-    'Destination: '+(data.destination||'Not decided'),
-    'Preferred consultation date: '+(data.date||'Not specified'),
-    '',
-    'My plans: '+(data.message||'Not specified')
-  ].join('\n');
-  email.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('New White Planet Consult enquiry: '+data.service)+'&body='+encodeURIComponent(body);
-  email.textContent='Open email with my enquiry';email.className='inline-link';
-  formStatus.append(email);
-  if(WHATSAPP_NUMBER){
-    const wa=document.createElement('a');
-    wa.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hello White Planet Consult, I would like to make an enquiry.');
-    wa.target='_blank';wa.rel='noopener noreferrer';
-    wa.textContent='Chat on WhatsApp';wa.className='inline-link';
-    formStatus.append(document.createTextNode(' · '),wa);
-  }
-}
-form.addEventListener('submit',async event=>{
-  event.preventDefault();
-  if(submitButton.disabled)return;
-  const formData=new FormData(form), data=Object.fromEntries(formData.entries());
-  submitButton.disabled=true;
-  showStatus('pending','Sending your enquiry…');
-  let problem='';
-  try{
-    const response=await fetch(form.action,{method:'POST',body:formData,headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
-    const result=await response.json();
-    if(!result.ok)problem=result.error||'Your enquiry could not be sent just now.';
-  }catch{
-    problem='We could not confirm that your enquiry was sent.';
-  }
-  submitButton.disabled=false;
-  if(problem){
-    showStatus('error',problem,'Your details are still here. You can try again or contact our team directly:');
-    offerDirectContact(data);
-  }else{
-    form.reset();
-    showStatus('success','Thank you. Your enquiry has been sent and our team will be in touch.');
-  }
-});
-form.addEventListener('input',()=>{formStatus.hidden=true;});
 
 // Lady White: a local structured guide with a broader knowledge base and conversation context.
+document.body.insertAdjacentHTML('beforeend', `
+<button type="button" id="chat-launcher" class="chat-launcher chat-open" aria-controls="lady-chat" aria-expanded="false"><span class="chat-avatar"><img src="/assets/lady-white-avatar.webp" width="240" height="240" alt=""></span><span><strong>Chat with Lady White</strong><small>How can I help?</small></span></button>
+<section id="lady-chat" class="lady-chat" aria-label="Chat with Lady White" hidden>
+ <div class="chat-header">
+  <span class="chat-avatar"><img src="/assets/lady-white-avatar.webp" width="240" height="240" alt=""></span>
+  <div><strong>Lady White</strong><small>Virtual education &amp; travel guide</small></div>
+  <button type="button" id="chat-reset" class="chat-control" aria-label="Start a new chat" title="Start a new chat">↻</button>
+  <button type="button" id="chat-close" class="chat-control" aria-label="Close chat">×</button>
+ </div>
+ <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+ <div class="quick-replies" id="quick-replies"></div>
+ <form id="chat-form" class="chat-entry"><label class="sr" for="chat-input">Type your message</label><input id="chat-input" autocomplete="off" placeholder="Ask Lady White a question…" maxlength="300"><button type="submit" aria-label="Send chat message" class="chat-send">Send</button></form>
+ <div class="chat-foot"><button type="button" id="chat-appointment" class="inline-link">Request a consultation</button><a id="chat-whatsapp" hidden target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><span>Automated guidance</span></div>
+</section>`);
 const chat=$('#lady-chat'), messages=$('#chat-messages'), replies=$('#quick-replies'), chatInput=$('#chat-input');
 const ladyGuide=LadyWhiteGuide.create({email:EMAIL,phone:'+234 910 075 3065'});
 function say(text,who='bot'){
@@ -147,12 +158,26 @@ function quick(items){
   messages.scrollTop=messages.scrollHeight;
 }
 function renderReply(response){if(response.message)say(response.message);quick(response.replies||[]);}
-function initChat(){messages.replaceChildren();renderReply(ladyGuide.reset());}
+// The visitor's own messages are remembered so the chat carries on from page to page.
+let chatLog=[];
+function initChat(){
+  chatLog=[];tabStore.remove('wpc-chat');
+  messages.replaceChildren();renderReply(ladyGuide.reset());
+}
+function resumeChat(){
+  const saved=tabStore.get('wpc-chat');
+  initChat();
+  if(!Array.isArray(saved)||!saved.length)return;
+  chatLog=saved.map(String);tabStore.set('wpc-chat',chatLog);
+  let last;
+  chatLog.forEach(text=>{say(text,'user');last=ladyGuide.respond(text);if(last.message)say(last.message);});
+  quick(last.replies||[]);
+}
 function setChat(open){
   chat.hidden=!open;
   $('#chat-launcher').hidden=open;
   document.querySelectorAll('.chat-open').forEach(b=>b.setAttribute('aria-expanded',String(open)));
-  if(open){if(!messages.children.length)initChat();chatInput.focus();}
+  if(open){if(!messages.children.length)resumeChat();chatInput.focus();}
 }
 document.querySelectorAll('.chat-open').forEach(b=>b.addEventListener('click',()=>setChat(true)));
 $('#chat-close').addEventListener('click',()=>{setChat(false);$('#chat-launcher').focus();});
@@ -162,7 +187,7 @@ $('#chat-form').addEventListener('submit',e=>{e.preventDefault();const v=chatInp
 function book(){
   const state=ladyGuide.snapshot();
   setChat(false);
-  goToEnquiry(state.service,state.country,ladyGuide.summary());
+  goToEnquiry({service:state.service,country:state.country,context:ladyGuide.summary()});
 }
 $('#chat-appointment').addEventListener('click',book);
 if(WHATSAPP_NUMBER){
@@ -173,6 +198,7 @@ function handleMessage(raw){
   if(!v)return;
   if(/^(start over|new chat|reset|start again|restart)$/i.test(v)){initChat();return;}
   say(v,'user');
+  chatLog.push(v);tabStore.set('wpc-chat',chatLog);
   const response=ladyGuide.respond(v);
   renderReply(response);
   if(response.action==='book')book();
@@ -182,11 +208,14 @@ function handleMessage(raw){
 // Publish only permission-cleared, genuine student testimonials.
 // Add approved, redacted screenshot assets and accurate context here when supplied.
 // A story can contain a text quote, an image path, a descriptive alt, and a label.
-// The section and its menu links stay hidden until at least one story is listed.
+// The testimonials page and its menu links stay hidden until at least one story is listed.
+// When adding the first story, also remove the "noindex" line from testimonials.html
+// and add the page to sitemap.xml.
 const studentStories = [];
 const testimonyGallery=$('#testimonial-gallery'), testimonyDialog=$('#testimonial-dialog');
-if(studentStories.length){
-  document.querySelectorAll('[data-testimonials]').forEach(el=>{el.hidden=false;});
+if(studentStories.length)document.querySelectorAll('[data-testimonials]').forEach(el=>{el.hidden=false;});
+if(testimonyGallery&&!studentStories.length)location.replace('/');
+if(testimonyGallery){
   studentStories.forEach(story=>{
     const card=document.createElement('article');card.className='testimonial-card';
     if(story.image){

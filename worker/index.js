@@ -89,7 +89,7 @@ function reply(request, status, error) {
   }
   const text = error || 'Thank you. Your enquiry has been sent and our team will be in touch.';
   return new Response(
-    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>White Planet Consult</title><body style="font-family:Arial,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px"><p>${text}</p><p><a href="/#enquiry">Back to the website</a></p></body></html>`,
+    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>White Planet Consult</title><body style="font-family:Arial,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px"><p>${text}</p><p><a href="/contact#enquiry">Back to the website</a></p></body></html>`,
     { status, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } },
   );
 }
